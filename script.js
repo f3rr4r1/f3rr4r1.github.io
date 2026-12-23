@@ -66,9 +66,11 @@
             aisleNum: 2,
             aisle: 'AISLE 2',
             itemNum: 'ITEM #133702',
-            deptTitle: 'Starlink',
-            shortTitle: 'Starlink',
+            deptTitle: 'Starlink Installation',
+            shortTitle: 'Starlink Installation',
             titleInCap: true,
+            signImage: 'starlink-sign.png',
+            signImageInvert: true,
             orangeLabel: 'Starlink Setup & Configuration',
             darkOrangeSign: true,
             price: '$350',
@@ -91,30 +93,24 @@
                 'Business static IP, VPN tunneling & ongoing monitoring'
             ],
             signIcon: `
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <!-- Left Solar Array Wing -->
-                    <path d="M8 22L22 8l9 9-14 14-9-9z"/>
-                    <path d="M12.5 17.5l9 9M17.5 12.5l9 9M15 29l14-14"/>
-                    <!-- Right Solar Array Wing -->
-                    <path d="M33 47l14-14 9 9-14 14-9-9z"/>
-                    <path d="M37.5 42.5l9 9M42.5 37.5l9 9M40 54l14-14"/>
-                    <!-- Central Satellite Bus -->
-                    <rect x="25" y="25" width="14" height="14" rx="2.5" transform="rotate(-45 32 32)"/>
-                    <!-- Dish & Downlink Signal -->
-                    <path d="M27 37l-7 7"/>
-                    <path d="M14 42c3.5 3.5 7 3.5 10.5 0"/>
-                    <path d="M13 50c4.5 2.5 9.5 1.5 13-2"/>
-                    <path d="M9 54c6 3.5 13 2 17.5-2.5"/>
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <!-- Parabolic Dish Bowl & Tilted Rim -->
+                    <ellipse cx="31" cy="31" rx="22" ry="9" transform="rotate(28 31 31)"/>
+                    <path d="M11.5 21.5C12 36 22 45 36.5 46.5C43 47 48.5 44.5 50.5 40.5"/>
+                    <!-- Dish Mesh Ribs -->
+                    <path d="M18 24.5C19.5 34.5 26 41.5 35.5 44"/>
+                    <path d="M27 29C27.5 36 31.5 41.5 38 44"/>
+                    <path d="M36 33.5C36 39 39 42.5 43.5 43.5"/>
+                    <!-- Feed Horn Receiver & Support Struts -->
+                    <rect x="35" y="13" width="6" height="9" rx="2.5" transform="rotate(28 38 17.5)" fill="currentColor"/>
+                    <path d="M14 22.5L36 18M49 39.5L40 20.5M26 39.5L37.5 21"/>
+                    <!-- Signal Waves from Feed Horn -->
+                    <path d="M43 11c2.8.8 4.8 2.8 5.6 5.6"/>
+                    <path d="M46 6.5c4.6 1.2 8 4.6 9.2 9.2"/>
+                    <!-- Pole Mount & Tilt Bracket -->
+                    <path d="M22 44.5L26 48.5L22 52.5M24 48.5V59M18 59H30"/>
                 </svg>`,
-            svg: `
-                <svg viewBox="0 0 150 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <ellipse cx="75" cy="54" rx="50" ry="20" transform="rotate(-18 75 54)" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 4"/>
-                    <path d="M46 76L88 46L96 58L54 88L46 76Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
-                    <path d="M71 75V92M56 92H86" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle cx="106" cy="28" r="5" fill="#DC2626"/>
-                    <path d="M90 36C96 34 100 38 100 44" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M84 30C94 26 106 34 106 46" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
-                </svg>`
+            svg: `<div class="box-logo-frame"><img src="starlink-logo.png" alt="Starlink" class="box-logo-img"></div>`
         },
         {
             id: 'it-consulting',
@@ -124,6 +120,8 @@
             deptTitle: 'IT Consulting',
             shortTitle: 'IT Consulting',
             titleInCap: true,
+            signImage: 'it-consulting-sign.png',
+            signImageCover: true,
             orangeLabel: 'IT Consulting & Strategy',
             darkOrangeSign: true,
             badge: 'ADVISORY',
@@ -172,6 +170,8 @@
             deptTitle: 'Network',
             shortTitle: 'Network & Cloud',
             titleInCap: true,
+            signImage: 'network-switch-sign.png',
+            signImageCover: true,
             orangeLabel: 'Network & Cloud Architecture',
             darkOrangeSign: true,
             badge: 'AWS SAA',
@@ -225,6 +225,7 @@
             deptTitle: 'VoIP',
             shortTitle: 'VoIP',
             titleInCap: true,
+            signImage: 'voip-phone-sign.png',
             orangeLabel: 'VoIP Design & Support',
             darkOrangeSign: true,
             badge: 'CLOUD PBX',
@@ -268,6 +269,7 @@
             deptTitle: 'Web Dev',
             shortTitle: 'Web Dev',
             titleInCap: true,
+            signImage: 'web-dev-sign.png',
             orangeLabel: 'Web Design & Support',
             darkOrangeSign: true,
             badge: 'HIGH CONVERT',
@@ -312,9 +314,11 @@
             aisleNum: 7,
             aisle: 'AISLE 7',
             itemNum: 'ITEM #133707',
-            deptTitle: 'Security',
-            shortTitle: 'Security',
+            deptTitle: 'Cybersecurity',
+            shortTitle: 'Cybersecurity',
             titleInCap: true,
+            signImage: 'cybersecurity-sign.png',
+            signImageCover: true,
             orangeLabel: 'CyberSecurity Engagements',
             darkOrangeSign: true,
             badge: 'CEH CERTIFIED',
@@ -351,9 +355,11 @@
             aisleNum: 8,
             aisle: 'AISLE 8',
             itemNum: 'ITEM #133708',
-            deptTitle: 'Project Mgmt',
-            shortTitle: 'Project Mgmt',
+            deptTitle: 'Project Management',
+            shortTitle: 'Project Management',
             titleInCap: true,
+            signImage: 'project-mgmt-sign.png',
+            signImageCover: true,
             orangeLabel: 'Project Management & PMO',
             darkOrangeSign: true,
             badge: 'CSM CERTIFIED',
@@ -556,9 +562,9 @@
                     <span>${service.aisleNum}</span>
                     <small class="${service.titleInCap ? 'cap-title-black' : ''}">${service.titleInCap ? service.deptTitle : 'AISLE'}</small>
                 </span>
-                <span class="apron-sign-orange ${service.signImage ? 'has-blended-img' : 'is-icon-only'} ${service.darkOrangeSign ? 'is-dark-ink' : ''}">
+                <span class="apron-sign-orange ${service.signImage ? 'has-blended-img' : 'is-icon-only'} ${service.signImageCover ? 'is-cover-img' : ''} ${service.darkOrangeSign ? 'is-dark-ink' : ''}">
                     ${service.signImage
-                        ? `<img src="${service.signImage}" alt="" class="apron-blended-robot" aria-hidden="true">`
+                        ? `<img src="${service.signImage}" alt="" class="apron-blended-robot ${service.signImageCover ? 'is-cover' : ''} ${service.signImageInvert ? 'is-invert' : ''}" aria-hidden="true">`
                         : `${service.signIcon}`
                     }
                 </span>
@@ -640,9 +646,9 @@
                             <span class="endcap-big-num">${service.aisleNum}</span>
                             <span class="endcap-aisle-word ${service.titleInCap ? 'cap-title-black' : ''}">${service.titleInCap ? service.deptTitle : 'AISLE'}</span>
                         </div>
-                        <div class="endcap-orange-panel ${service.signImage ? 'has-blended-img' : 'is-icon-only'} ${service.darkOrangeSign ? 'is-dark-ink' : ''}">
+                        <div class="endcap-orange-panel ${service.signImage ? 'has-blended-img' : 'is-icon-only'} ${service.signImageCover ? 'is-cover-img' : ''} ${service.darkOrangeSign ? 'is-dark-ink' : ''}">
                             ${service.signImage
-                                ? `<img src="${service.signImage}" alt="" class="endcap-blended-robot" aria-hidden="true">`
+                                ? `<img src="${service.signImage}" alt="" class="endcap-blended-robot ${service.signImageCover ? 'is-cover' : ''} ${service.signImageInvert ? 'is-invert' : ''}" aria-hidden="true">`
                                 : `<div class="endcap-dept-icon">${service.signIcon}</div>`
                             }
                         </div>
