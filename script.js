@@ -447,6 +447,7 @@
     ready(init);
 
     function init() {
+        initIntroSplash();
         loadCart();
         renderApronAisleSigns();
         renderAisleTabs();
@@ -463,6 +464,174 @@
         initScrollReveal();
         initWayfinding();
         initSmoothScroll();
+    }
+
+    // =========================================================
+    // FERRARI-STYLE FULL-SCREEN CINEMATIC INTRO & LOGO FINALE
+    // =========================================================
+    function initIntroSplash() {
+        const splash = document.getElementById('intro-splash');
+        const video = document.getElementById('intro-video');
+        const pauseBtn = document.getElementById('intro-pause-btn');
+        const muteBtn = document.getElementById('intro-mute-btn');
+        const skipBtn = document.getElementById('intro-skip-btn');
+        const progressBar = document.getElementById('intro-progress-bar');
+        const replayBtn = document.getElementById('replay-intro-btn');
+        if (!splash || !video) return;
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const INTRO_PLAYBACK_RATE = 1.5;
+        let phaseTimer = null;
+        let exitTimer = null;
+        let hideTimer = null;
+        let safetyTimer = null;
+        let logoStarted = false;
+        let dismissed = false;
+
+        const PAUSE_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+        const PLAY_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+        const MUTED_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+        const UNMUTED_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+
+        function clearAllTimers() {
+            clearTimeout(phaseTimer);
+            clearTimeout(exitTimer);
+            clearTimeout(hideTimer);
+            clearTimeout(safetyTimer);
+        }
+
+        function dismissIntro(immediate = false) {
+            if (dismissed) return;
+            dismissed = true;
+            clearAllTimers();
+            try { video.pause(); } catch {}
+            document.body.style.overflow = '';
+
+            if (immediate) {
+                splash.classList.add('is-hidden');
+                splash.hidden = true;
+                return;
+            }
+
+            splash.classList.add('is-hidden');
+            hideTimer = setTimeout(() => {
+                splash.hidden = true;
+            }, 390);
+        }
+
+        function triggerLogoFinale() {
+            if (logoStarted || dismissed) return;
+            logoStarted = true;
+            clearTimeout(safetyTimer);
+            if (progressBar) progressBar.style.width = '100%';
+            splash.classList.add('is-logo-phase');
+
+            // Hold centered 1337Ops full lockup on pure black (~1.35s hold), then fade emblem -> crossfade curtain
+            phaseTimer = setTimeout(() => {
+                splash.classList.add('is-logo-exit');
+                exitTimer = setTimeout(() => {
+                    dismissIntro(false);
+                }, 310);
+            }, 1350);
+        }
+
+        function startIntro() {
+            clearAllTimers();
+            logoStarted = false;
+            dismissed = false;
+
+            splash.hidden = false;
+            splash.classList.remove('is-hidden', 'is-logo-phase', 'is-logo-exit');
+            document.body.style.overflow = 'hidden';
+            if (progressBar) progressBar.style.width = '0%';
+
+            if (prefersReduced) {
+                triggerLogoFinale();
+                return;
+            }
+
+            video.currentTime = 0;
+            video.muted = true;
+            video.playbackRate = INTRO_PLAYBACK_RATE;
+            if (muteBtn) muteBtn.innerHTML = MUTED_SVG;
+            if (pauseBtn) pauseBtn.innerHTML = PAUSE_SVG;
+
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {
+                    // Autoplay blocked by browser policy -> gracefully transition to logo finale
+                    triggerLogoFinale();
+                });
+            }
+
+            // Hard safety fallback in case video stalls on a slow connection
+            safetyTimer = setTimeout(() => {
+                if (!logoStarted && !dismissed) triggerLogoFinale();
+            }, 9000);
+        }
+
+        // Ensure snappy 1.5x playback speed is preserved once metadata loads or playback resumes
+        video.addEventListener('loadedmetadata', () => {
+            video.playbackRate = INTRO_PLAYBACK_RATE;
+        });
+        video.addEventListener('play', () => {
+            video.playbackRate = INTRO_PLAYBACK_RATE;
+        });
+
+        // Smooth progress trace + trigger logo dissolve cleanly at the tail of the video
+        video.addEventListener('timeupdate', () => {
+            if (!video.duration || dismissed) return;
+            const pct = Math.min(100, (video.currentTime / video.duration) * 100);
+            if (progressBar) progressBar.style.width = `${pct.toFixed(1)}%`;
+
+            // Begin seamless dissolve into the centered 1337Ops logo in the final 0.6s of video
+            if (!logoStarted && video.duration - video.currentTime <= 0.6) {
+                triggerLogoFinale();
+            }
+        });
+
+        video.addEventListener('ended', triggerLogoFinale);
+        video.addEventListener('error', triggerLogoFinale);
+
+        pauseBtn?.addEventListener('click', () => {
+            if (video.paused) {
+                video.play().catch(() => {});
+                pauseBtn.innerHTML = PAUSE_SVG;
+                pauseBtn.setAttribute('aria-label', 'Pause intro video');
+            } else {
+                video.pause();
+                pauseBtn.innerHTML = PLAY_SVG;
+                pauseBtn.setAttribute('aria-label', 'Play intro video');
+            }
+        });
+
+        muteBtn?.addEventListener('click', () => {
+            video.muted = !video.muted;
+            muteBtn.innerHTML = video.muted ? MUTED_SVG : UNMUTED_SVG;
+            muteBtn.setAttribute('aria-label', video.muted ? 'Unmute intro video' : 'Mute intro video');
+        });
+
+        skipBtn?.addEventListener('click', () => dismissIntro(false));
+
+        replayBtn?.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            startIntro();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !splash.hidden && !dismissed) {
+                dismissIntro(false);
+            }
+        });
+
+        // Skip intro if visitor landed directly on a deep section hash (e.g. #services, #reviews, #checkout)
+        const deepHashes = ['#services', '#reviews', '#checkout', '#founder'];
+        if (deepHashes.includes(window.location.hash)) {
+            dismissIntro(true);
+            return;
+        }
+
+        startIntro();
     }
 
     // =========================================================

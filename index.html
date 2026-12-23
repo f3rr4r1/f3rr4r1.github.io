@@ -20,9 +20,60 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
+    <!-- ========================================================= -->
+    <!-- FERRARI-STYLE FULL-SCREEN CINEMATIC INTRO & LOGO FINALE   -->
+    <!-- ========================================================= -->
+    <div class="intro-splash" id="intro-splash" role="dialog" aria-modal="true" aria-label="1337Ops cinematic intro">
+        <!-- Phase 1: Full-Bleed Intro Video -->
+        <video
+            id="intro-video"
+            class="intro-video"
+            src="cut-your-tech-bill.mp4"
+            muted
+            playsinline
+            autoplay
+            preload="auto"
+        ></video>
+        <div class="intro-vignette" aria-hidden="true"></div>
+
+        <!-- Phase 2: Centered 1337Ops Crest & Lockup Reveal (Ferrari-Style Finale on Pure Black) -->
+        <div class="intro-logo-stage" id="intro-logo-stage" aria-hidden="true">
+            <img src="intro-logo.png?v=4" alt="1337Ops" class="intro-crest-lockup">
+            <div class="intro-lockup">
+                <span class="intro-rule"></span>
+                <span class="intro-sub">TECH WAREHOUSE</span>
+            </div>
+        </div>
+
+        <!-- Minimal Ferrari-Style Bottom-Right Controls -->
+        <div class="intro-controls" id="intro-controls">
+            <button type="button" class="intro-circle-btn" id="intro-pause-btn" aria-label="Pause intro video" title="Pause / Play">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+            </button>
+            <button type="button" class="intro-circle-btn" id="intro-mute-btn" aria-label="Unmute intro video" title="Unmute / Mute">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+            </button>
+            <button type="button" class="intro-skip-btn" id="intro-skip-btn">
+                SKIP INTRO
+            </button>
+        </div>
+
+        <!-- Subtle 2px Crimson Bottom Progress Trace -->
+        <div class="intro-progress-track" aria-hidden="true">
+            <div class="intro-progress-bar" id="intro-progress-bar"></div>
+        </div>
+    </div>
+
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <div id="root">
@@ -475,7 +526,7 @@
                         <aside class="receipt-panel thermal-receipt" aria-label="Your 1337Ops shopping cart receipt">
                             <!-- Thermal Paper Header with 1337Ops Crest & Monochrome Marquee Logo -->
                             <div class="thermal-header">
-                                <img src="logo-header.png" alt="" class="thermal-crest" aria-hidden="true">
+                                <img src="logo-header.png?v=2" alt="" class="thermal-crest" aria-hidden="true">
                                 <div class="thermal-wordmark" aria-label="1337Ops Tech Warehouse">
                                     <span class="thermal-main">1337Ops</span>
                                     <span class="thermal-sub-row">
@@ -668,6 +719,7 @@
                     <a href="#reviews">Reviews</a>
                     <a href="#checkout">Checkout Lane</a>
                     <a href="tel:+15054337176">Call (505) 433-7176</a>
+                    <button type="button" class="footer-replay-btn" id="replay-intro-btn">Replay Intro</button>
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="terms.html">Terms of Service</a>
                 </div>
@@ -764,7 +816,7 @@
     <aside class="live-chat-panel" id="live-chat-panel" role="dialog" aria-modal="false" aria-labelledby="live-chat-title" hidden>
         <div class="live-chat-header">
             <div class="live-chat-brand">
-                <img src="logo-header.png" alt="" class="live-chat-avatar" aria-hidden="true">
+                <img src="logo-header.png?v=2" alt="" class="live-chat-avatar" aria-hidden="true">
                 <div>
                     <h2 id="live-chat-title" class="live-chat-title">1337Ops Live Chat</h2>
                     <span class="live-chat-status"><span class="live-chat-dot"></span> Support Agent Online</span>
@@ -807,6 +859,6 @@
     <!-- ========================================================= -->
     <div class="store-toast" id="store-toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="script.js?v=36"></script></script></script></script></script></script></script></script>
+    <script src="script.js?v=38"></script>
 </body>
 </html>
