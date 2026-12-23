@@ -467,6 +467,48 @@
     }
 
     // =========================================================
+    // ACCESSIBILITY HELPERS (WCAG 2.1 AA FOCUS TRAP & ANNOUNCER)
+    // =========================================================
+    const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    function trapDialogFocus(container, e) {
+        if (e.key !== 'Tab' || !container) return;
+        const focusables = Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR))
+            .filter(el => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+
+    function setRootInert(isInert) {
+        const root = document.getElementById('root');
+        if (!root) return;
+        if (isInert) {
+            root.setAttribute('inert', '');
+            root.setAttribute('aria-hidden', 'true');
+        } else {
+            root.removeAttribute('inert');
+            root.removeAttribute('aria-hidden');
+        }
+    }
+
+    function announceSR(message) {
+        const el = document.getElementById('sr-announcer');
+        if (!el) return;
+        el.textContent = '';
+        requestAnimationFrame(() => {
+            el.textContent = message;
+        });
+    }
+
+    // =========================================================
     // FERRARI-STYLE FULL-SCREEN CINEMATIC INTRO & LOGO FINALE
     // =========================================================
     function initIntroSplash() {
@@ -506,6 +548,7 @@
             clearAllTimers();
             try { video.pause(); } catch {}
             document.body.style.overflow = '';
+            setRootInert(false);
 
             if (immediate) {
                 splash.classList.add('is-hidden');
@@ -535,7 +578,7 @@
             }, 1350);
         }
 
-        function startIntro() {
+        function startIntro(focusSkip = false) {
             clearAllTimers();
             logoStarted = false;
             dismissed = false;
@@ -543,7 +586,9 @@
             splash.hidden = false;
             splash.classList.remove('is-hidden', 'is-logo-phase', 'is-logo-exit');
             document.body.style.overflow = 'hidden';
+            setRootInert(true);
             if (progressBar) progressBar.style.width = '0%';
+            if (focusSkip) setTimeout(() => skipBtn?.focus(), 30);
 
             if (prefersReduced) {
                 triggerLogoFinale();
@@ -615,12 +660,16 @@
 
         replayBtn?.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'instant' });
-            startIntro();
+            startIntro(true);
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !splash.hidden && !dismissed) {
-                dismissIntro(false);
+            if (!splash.hidden && !dismissed) {
+                if (e.key === 'Escape') {
+                    dismissIntro(false);
+                } else {
+                    trapDialogFocus(splash, e);
+                }
             }
         });
 
@@ -850,7 +899,7 @@
                                 <span class="stock-pill">● IN STOCK</span>
                             </div>
 
-                            <h4 class="product-title">${service.title}</h4>
+                            <h3 class="product-title">${service.title}</h3>
                             <p class="product-summary">${service.summary}</p>
 
                             <div class="tier-picker">
@@ -1153,12 +1202,21 @@
         clearBtn?.addEventListener('click', clearCart);
 
         document.addEventListener('keydown', (e) => {
+            const drawer = document.getElementById('cart-drawer');
+            const modalBackdrop = document.getElementById('spec-modal-backdrop');
+            const modal = document.getElementById('spec-modal');
             if (e.key === 'Escape') {
                 closeCartDrawer();
                 closeSpecModal();
+            } else if (drawer && !drawer.hidden) {
+                trapDialogFocus(drawer, e);
+            } else if (modalBackdrop && !modalBackdrop.hidden && modal) {
+                trapDialogFocus(modal, e);
             }
         });
     }
+
+    let lastDrawerTrigger = null;
 
     function openCartDrawer() {
         const drawer = document.getElementById('cart-drawer');
@@ -1166,10 +1224,12 @@
         const trigger = document.getElementById('cart-trigger');
         if (!drawer || !backdrop) return;
 
+        lastDrawerTrigger = document.activeElement;
         backdrop.hidden = false;
         drawer.hidden = false;
         trigger?.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
+        setRootInert(true);
         updateFloatingCartVisibility();
         setTimeout(() => document.getElementById('close-cart-btn')?.focus(), 20);
     }
@@ -1184,7 +1244,11 @@
         drawer.hidden = true;
         trigger?.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
+        setRootInert(false);
         updateFloatingCartVisibility();
+        if (lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
+            lastDrawerTrigger.focus();
+        }
     }
 
     // =========================================================
@@ -1200,15 +1264,19 @@
         });
     }
 
+    let lastModalTrigger = null;
+
     function openSpecModal(serviceId) {
         const service = getService(serviceId);
         const backdrop = document.getElementById('spec-modal-backdrop');
         const content = document.getElementById('spec-modal-content');
         if (!service || !backdrop || !content) return;
 
+        lastModalTrigger = document.activeElement;
         renderSpecModalContent(service);
         backdrop.hidden = false;
         document.body.style.overflow = 'hidden';
+        setRootInert(true);
         setTimeout(() => document.getElementById('close-spec-modal')?.focus(), 20);
     }
 
@@ -1289,6 +1357,10 @@
         if (!backdrop || backdrop.hidden) return;
         backdrop.hidden = true;
         document.body.style.overflow = '';
+        setRootInert(false);
+        if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+            lastModalTrigger.focus();
+        }
     }
 
     // =========================================================
@@ -1320,6 +1392,7 @@
         }
 
         bar.hidden = cart.length === 0 || drawerOpen || inHomeZone || inCheckoutZone;
+        document.body.classList.toggle('has-floating-cart', !bar.hidden);
     }
 
     // =========================================================
@@ -1705,7 +1778,10 @@
                 if (entry.isIntersecting) {
                     const id = entry.target.dataset.zone;
                     navLinks.forEach(link => {
-                        link.classList.toggle('is-active', link.dataset.zoneLink === id);
+                        const active = link.dataset.zoneLink === id;
+                        link.classList.toggle('is-active', active);
+                        if (active) link.setAttribute('aria-current', 'location');
+                        else link.removeAttribute('aria-current');
                     });
                 }
             });
@@ -1755,7 +1831,8 @@
         if (!target) return;
         const headerH = document.querySelector('.site-header')?.offsetHeight || 70;
         const top = target.getBoundingClientRect().top + window.scrollY - headerH - 14;
-        window.scrollTo({ top, behavior: 'smooth' });
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
         history.replaceState(null, '', selector);
     }
 
@@ -1765,7 +1842,10 @@
         const closeBtn = document.querySelector('[data-menu-close]');
         if (!btn || !menu) return;
 
+        let lastTrigger = null;
+
         const open = () => {
+            lastTrigger = document.activeElement;
             menu.hidden = false;
             btn.setAttribute('aria-expanded', 'true');
             document.body.style.overflow = 'hidden';
@@ -1773,9 +1853,13 @@
         };
 
         const close = () => {
+            if (menu.hidden) return;
             menu.hidden = true;
             btn.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = '';
+            if (lastTrigger && typeof lastTrigger.focus === 'function') {
+                lastTrigger.focus();
+            }
         };
 
         btn.addEventListener('click', () => (menu.hidden ? open() : close()));
@@ -1785,12 +1869,16 @@
         });
         menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !menu.hidden) close();
+            if (!menu.hidden) {
+                if (e.key === 'Escape') close();
+                else trapDialogFocus(menu, e);
+            }
         });
     }
 
     function showToast(message) {
         const toast = document.getElementById('store-toast');
+        announceSR(message);
         if (!toast) return;
         toast.textContent = message;
         toast.hidden = false;
