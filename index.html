@@ -3,485 +3,437 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1337Ops - AI Automation & Cloud Architecture to Scale Without Limits</title>
-    <meta name="description" content="1337Ops delivers enterprise-grade AI automation, cloud architecture, and security solutions. Scale your operations without increasing headcount. AWS SAA • CEH • CSM certified.">
+    <title>1337Ops — Tech Warehouse Store for IT Consulting, AI Agents, Network, VoIP, Web & Security</title>
+    <meta name="description" content="Walk into the 1337Ops Tech Warehouse. Grab a cart, browse stocked aisles for IT Consulting, AI Agents & Automation, Network/VoIP/Web Design, CyberSecurity, Starlink Setup, and Project Management, and add services right off the shelf.">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="1337Ops - AI Automation & Cloud Architecture to Scale Without Limits">
-    <meta property="og:description" content="Enterprise AI automation, cloud architecture, and security solutions. Scale without increasing headcount.">
+    <meta property="og:title" content="1337Ops — Interactive Tech Warehouse & Service Showroom">
+    <meta property="og:description" content="Browse enterprise IT consulting, AI agents, network/VoIP/web engineering, cybersecurity, Starlink setup, and project management right off the warehouse shelves.">
     <meta property="og:image" content="og-image.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="1337Ops - AI Automation & Cloud Architecture to Scale Without Limits">
-    <meta name="twitter:description" content="Enterprise AI automation, cloud architecture, and security solutions. Scale without increasing headcount.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="apple-touch-icon" href="logo-medium.png">
+    <meta name="twitter:title" content="1337Ops — Interactive Tech Warehouse & Service Showroom">
+    <meta name="twitter:description" content="Grab a cart and pick enterprise IT, AI, network, VoIP, web, security, and Starlink services right off the shelf.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="logo-medium.png?v=2">
     <link rel="help" type="text/markdown" href="llms.txt">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <div id="root">
+        <!-- ===================================================== -->
+        <!-- WAREHOUSE CLUB HEADER & AISLE WAYFINDING              -->
+        <!-- ===================================================== -->
         <header class="site-header" role="banner">
             <div class="container header-inner">
-                <a href="#home" class="logo" aria-label="1337Ops - Home">
-                    <img src="logo-header.png" alt="" class="logo-mark" aria-hidden="true">
-                    <span class="logo-text">1337Ops</span>
+                <a href="#home" class="logo" aria-label="1337Ops Tech Warehouse - Home">
+                    <img src="logo-header.png?v=2" alt="" class="logo-mark" aria-hidden="true">
+                    <span class="logo-wordmark">
+                        <span class="logo-text">1337Ops</span>
+                        <span class="logo-tag">TECH WAREHOUSE</span>
+                    </span>
                 </a>
-                <nav class="header-nav" aria-label="Main navigation">
-                    <a href="#process" class="nav-link">Our Process</a>
-                    <a href="#services" class="nav-link">Services</a>
-                    <a href="#testimonials" class="nav-link">Testimonials</a>
-                    <a href="#about" class="nav-link">About</a>
-                    <a href="#contact" class="btn btn-outline header-cta">Get in Touch</a>
+
+                <nav class="header-nav" aria-label="Warehouse wayfinding">
+                    <a href="#home" class="nav-link is-active" data-zone-link="home">Home</a>
+                    <a href="#services" class="nav-link" data-zone-link="services">Services</a>
+                    <a href="#reviews" class="nav-link" data-zone-link="reviews">Reviews</a>
+                    <a href="#checkout" class="nav-link" data-zone-link="checkout">Checkout Lane</a>
                 </nav>
-                <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 5h16"></path>
-                        <path d="M4 12h16"></path>
-                        <path d="M4 19h16"></path>
-                    </svg>
-                </button>
+
+                <div class="header-actions">
+                    <button type="button" class="cart-trigger" id="cart-trigger" aria-label="Open shopping cart" aria-controls="cart-drawer" aria-expanded="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="8" cy="21" r="1"></circle>
+                            <circle cx="19" cy="21" r="1"></circle>
+                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                        </svg>
+                        <span class="cart-trigger-label">My Cart</span>
+                        <span class="cart-count" id="header-cart-count" aria-live="polite">0</span>
+                    </button>
+
+                    <button type="button" class="mobile-menu-btn" aria-label="Open warehouse directory" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 6h16"></path>
+                            <path d="M4 12h16"></path>
+                            <path d="M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </header>
 
+        <!-- MOBILE DIRECTORY DRAWER -->
         <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title" hidden>
-            <div class="mobile-menu-header">
-                <h2 id="mobile-menu-title" class="sr-only">Mobile menu</h2>
-                <button class="mobile-menu-close" aria-label="Close menu" data-menu-close>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 6 6 18"></path>
-                        <path d="m6 6 12 12"></path>
-                    </svg>
-                </button>
+            <div class="mobile-menu-panel">
+                <div class="mobile-menu-header">
+                    <span id="mobile-menu-title" class="mobile-menu-heading">WAREHOUSE DIRECTORY</span>
+                    <button type="button" class="mobile-menu-close" aria-label="Close directory" data-menu-close>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18"></path>
+                            <path d="m6 6 12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <nav class="mobile-nav-links" aria-label="Mobile warehouse navigation">
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#founder">Meet the Architect</a>
+                    <a href="#checkout" class="btn btn-primary btn-full">Checkout Lane</a>
+                </nav>
             </div>
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#process">Our Process</a>
-                <a href="#services">Services</a>
-                <a href="#testimonials">Testimonials</a>
-                <a href="#about">About</a>
-                <a href="#contact" class="btn btn-primary">Get in Touch</a>
-            </nav>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-            <picture>
-                <source srcset="1337Ops-banner.webp" type="image/webp">
-                <img src="1337Ops-banner-optimized.png" alt="1337Ops banner" class="hero-banner">
-            </picture>
-        </div>
         <main id="main-content">
-            <!-- HERO SECTION -->
-            <section id="home" class="hero" aria-labelledby="hero-title">
-                <div class="container hero-content">
-                    <h1 id="hero-title" class="hero-title">
-                        <span class="hero-title-line">Automate your business'</span>
-                        <span class="hero-title-line gradient-text">repetitive and boring tasks using AI</span>
-                    </h1>
-                    <p class="hero-subtitle">Turn your operational bottlenecks into done-for-you AI workflows and resilient cloud architecture that actually ship and drive revenue — without you becoming a tech expert.</p>
-                    <div class="hero-stats">
-                        <div class="stat">
-                            <div class="stat-value">50+</div>
-                            <div class="stat-label">Enterprise Engagements</div>
+            <!-- ================================================= -->
+            <!-- ZONE 01: 1337OPS TECH WAREHOUSE STOREFRONT FACADE -->
+            <!-- ================================================= -->
+            <section id="home" class="storefront-facade" aria-labelledby="entrance-title" data-zone="home">
+                <!-- Overhead Industrial Dark Canopy & 4 Floodlights -->
+                <div class="canopy-roof" aria-hidden="true">
+                    <div class="canopy-lights">
+                        <span class="canopy-lamp"></span>
+                        <span class="canopy-lamp"></span>
+                        <span class="canopy-lamp"></span>
+                        <span class="canopy-lamp"></span>
+                    </div>
+                </div>
+
+                <!-- Main Building Elevation -->
+                <div class="facade-elevation">
+                    <!-- Left Side Structural Wall + Warehouse Hours Sign -->
+                    <div class="facade-wing facade-wing-left">
+                        <div class="wing-beams" aria-hidden="true">
+                            <span></span><span></span><span></span>
                         </div>
-                        <div class="stat-divider" aria-hidden="true"></div>
-                        <div class="stat">
-                            <div class="stat-value">40%</div>
-                            <div class="stat-label">Avg. Efficiency Gain</div>
-                        </div>
-                        <div class="stat-divider" aria-hidden="true"></div>
-                        <div class="stat">
-                            <div class="stat-value">99.9%</div>
-                            <div class="stat-label">Uptime SLA</div>
+                        <div class="hours-placard" aria-label="Warehouse hours and credentials">
+                            <div class="hours-brand">1337Ops</div>
+                            <div class="hours-sub">OPEN TO ALL</div>
+                            <div class="hours-grid">
+                                <span>ONLINE</span><strong>24 / 7</strong>
+                                <span>REPLY</span><strong>&lt; 24 HRS</strong>
+                                <span>AISLES</span><strong>8 STOCKED</strong>
+                            </div>
+                            <div class="hours-creds">AWS SAA · CEH · CSM</div>
                         </div>
                     </div>
-                    <div class="hero-cta-group">
-                        <a href="#contact" class="btn btn-outline btn-lg">
-                            Get in Touch
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M5 12h14"></path>
-                                <path d="m12 5 7 7-7 7"></path>
-                            </svg>
-                        </a>
+
+                    <!-- Center Iconic Storefront: Steel Mesh Marquee + Entrance & Exit Doorways -->
+                    <div class="facade-center">
+                        <!-- Perforated Dark Steel Mesh Sign Cage -->
+                        <div class="marquee-cage">
+                            <div class="marquee-glow" aria-hidden="true"></div>
+                            <h1 id="entrance-title" class="marquee-logo" aria-label="1337Ops - Tech Warehouse">
+                                <span class="marquee-main">1337Ops</span>
+                                <span class="marquee-sub-row">
+                                    <span class="marquee-bars" aria-hidden="true">
+                                        <span></span><span></span><span></span>
+                                    </span>
+                                    <span class="marquee-sub">TECH WAREHOUSE</span>
+                                </span>
+                            </h1>
+                        </div>
+
+                        <!-- Crisp Bright White & Cool Concrete Storefront Wall -->
+                        <div class="facade-wall">
+                            <div class="wall-lower-band" aria-hidden="true"></div>
+
+                            <div class="doorways-grid">
+                                <!-- LEFT BAY: ENTRANCE (Click to Walk Inside to the Stocked Shelves) -->
+                                <div class="doorway-bay">
+                                    <div class="doorway-sign">ENTRANCE</div>
+                                    <button type="button" class="doorway-portal portal-entrance" id="enter-store-btn" aria-label="Enter 1337Ops Tech Warehouse to browse stocked shelves">
+                                        <img src="entrance-aisle.jpg?v=6" alt="First-person view pushing a shopping cart down the 1337Ops tech warehouse aisle stocked with Starlink, VoIP, network, server, and AI hardware boxes" class="portal-photo">
+                                        <div class="portal-interior-tint"></div>
+                                        <!-- Interior Hanging Warehouse Promo Banner -->
+                                        <div class="interior-banner">
+                                            <span class="interior-banner-badge">IN STOCK</span>
+                                            <span>AI Automation - Starlink - IT Consulting - Network - VoIP - WEB DEV - Security - Project Management</span>
+                                        </div>
+                                        <div class="portal-cta-bar">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <circle cx="8" cy="21" r="1"></circle>
+                                                <circle cx="19" cy="21" r="1"></circle>
+                                                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                                            </svg>
+                                            <span>Push Cart Inside &amp; Shop the Shelves ↓</span>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <!-- RIGHT BAY: EXIT / CHECKOUT -->
+                                <div class="doorway-bay">
+                                    <div class="doorway-sign">EXIT</div>
+                                    <div class="doorway-portal portal-exit">
+                                        <img src="entrance-aisle.jpg?v=6" alt="" class="portal-photo portal-photo-exit" aria-hidden="true">
+                                        <div class="portal-interior-tint portal-exit-tint"></div>
+
+                                        <!-- Interior Checkout Kiosks (Echoing the red/white warehouse exit kiosks!) -->
+                                        <div class="exit-kiosks">
+                                            <a href="#reviews" class="exit-kiosk-card">
+                                                <span class="kiosk-top">MEMBER PROOF</span>
+                                                <strong>5.0 ★ Reviews</strong>
+                                                <span class="kiosk-sub">50+ Enterprise Builds</span>
+                                                <span class="kiosk-link">Read Reviews →</span>
+                                            </a>
+                                            <a href="#checkout" class="exit-kiosk-card kiosk-checkout">
+                                                <span class="kiosk-top">CHECKOUT LANE</span>
+                                                <strong id="facade-cart-status">0 Items in Cart</strong>
+                                                <span class="kiosk-sub">Custom Proposal Desk</span>
+                                                <span class="kiosk-link">Go to Checkout →</span>
+                                            </a>
+                                        </div>
+
+                                        <div class="portal-cta-bar portal-cta-secondary">
+                                            <span>Read Client Reviews or Head to Checkout</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side Structural Wall -->
+                    <div class="facade-wing facade-wing-right" aria-hidden="true">
+                        <div class="wing-beams">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="service-door-outline">
+                            <span class="service-door-handle"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warehouse Concrete Apron, Safety Curb Line & Quick Aisle Bar -->
+                <div class="warehouse-apron">
+                    <div class="apron-safety-line" aria-hidden="true"></div>
+                    <div class="container apron-inner">
+                        <div class="apron-tagline">
+                            <strong>Welcome to 1337Ops - Tech Warehouse!</strong> We specialize in custom-tailored IT solutions for your business. Browse the aisles to add services to your cart and hit the chat on the side if you have any questions.
+                        </div>
+                        <div class="apron-aisle-jumps" id="apron-aisle-jumps" aria-label="Jump to individual service aisles">
+                            <!-- Hydrated by script.js with all 8 individual warehouse aisle signs -->
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- PROCESS SECTION -->
-            <section id="process" class="process" aria-labelledby="process-title">
+            <!-- ================================================= -->
+            <!-- ZONE 02: STOCKED WAREHOUSE AISLES & STEEL SHELVES -->
+            <!-- ================================================= -->
+            <section id="services" class="warehouse-floor" aria-labelledby="showroom-title" data-zone="services">
                 <div class="container">
-                    <div class="section-header">
-                        <span class="section-badge">How We Work</span>
-                        <h2 id="process-title" class="section-title">Our Process</h2>
-                        <p class="section-subtitle">A methodical, low-risk approach that starts with understanding your business — not jumping straight into tools.</p>
+                    <div class="showroom-header showroom-header-centered">
+                        <div class="showroom-header-left">
+                            <span class="section-badge section-badge-green">Virtual Helpdesk · Stocked Shelves</span>
+                            <h2 id="showroom-title" class="section-title">Walk the Aisles &amp; Load Your Cart</h2>
+                            <p class="section-subtitle">
+                                Every 1337Ops service sits ready on the shelf. Pick up any box to inspect full deliverables, choose your pack scope, and drop it straight into your shopping cart.
+                            </p>
+                        </div>
+
+                        <div class="showroom-cart-summary">
+                            <div class="mini-bag-readout">
+                                <span class="mini-bag-kicker">IN YOUR CART</span>
+                                <strong id="showroom-bag-status">0 items in cart</strong>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm" id="showroom-open-bag">
+                                View Cart
+                            </button>
+                        </div>
                     </div>
-                    <div class="process-grid">
-                        <article class="process-card" data-step="1">
-                            <div class="process-card-connector" aria-hidden="true"></div>
-                            <div class="process-icon-wrapper">
-                                <div class="process-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="11" cy="11" r="8"></circle>
-                                        <path d="m21 21-4.3-4.3"></path>
-                                    </svg>
-                                </div>
-                                <span class="step-badge">01</span>
-                            </div>
-                            <h3 class="process-title">Discover & Diagnose</h3>
-                            <p class="process-tagline">Understand first, automate second.</p>
-                            <ul class="process-list">
-                                <li>We learn how your business actually works: goals, constraints, handoffs, and what a "win" looks like</li>
-                                <li>We map your tech stack and where data lives: CRMs, ERPs, inboxes, spreadsheets, internal tools</li>
-                                <li>We audit processes to find real bottlenecks and decide what should — and shouldn't — be automated</li>
-                                <li>Security & compliance gap analysis (CEH-certified penetration testing available)</li>
-                            </ul>
-                        </article>
-                        <article class="process-card" data-step="2">
-                            <div class="process-card-connector" aria-hidden="true"></div>
-                            <div class="process-icon-wrapper">
-                                <div class="process-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-                                    </svg>
-                                </div>
-                                <span class="step-badge">02</span>
-                            </div>
-                            <h3 class="process-title">Design, Build & Validate</h3>
-                            <p class="process-tagline">Custom solutions, tested before launch.</p>
-                            <ul class="process-list">
-                                <li>We prioritize high-impact opportunities and decide where AI helps, and where it doesn't</li>
-                                <li>We design and build custom workflows (n8n, LangChain, custom agents), test on real data, and explain choices in plain language</li>
-                                <li>Infrastructure-as-Code (Terraform) for reproducible, auditable cloud environments (AWS/GCP)</li>
-                                <li>We run evaluations in a real-world staging environment before full rollout</li>
-                            </ul>
-                        </article>
-                        <article class="process-card" data-step="3">
-                            <div class="process-icon-wrapper">
-                                <div class="process-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
-                                        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
-                                        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
-                                        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
-                                    </svg>
-                                </div>
-                                <span class="step-badge">03</span>
-                            </div>
-                            <h3 class="process-title">Launch, Monitor & Optimize</h3>
-                            <p class="process-tagline">Continuous improvement, not a one-off project.</p>
-                            <ul class="process-list">
-                                <li>We launch into production with clear success metrics, safeguards, and rollback plans</li>
-                                <li>We monitor performance, collect feedback from your team, and fix issues quickly (SLA-backed)</li>
-                                <li>We continuously refine prompts, logic, models, and architecture so the system improves as your business evolves</li>
-                                <li>Quarterly architecture reviews and security姿态 assessments included</li>
-                            </ul>
-                        </article>
+
+                    <!-- Overhead Aisle Filter Tabs & Quick Pallet Bundles -->
+                    <div class="aisle-controls">
+                        <div class="aisle-tabs" id="aisle-tabs" role="tablist" aria-label="Filter by individual service aisle">
+                            <!-- Hydrated by script.js for All Aisles (8) + Aisles 1–8 -->
+                        </div>
+
+                        <div class="bundle-shelf" aria-label="Multi-pack warehouse bundles">
+                            <span class="bundle-shelf-label">BULK MULTI-PACKS:</span>
+                            <button type="button" class="bundle-chip" data-bundle="ai-scale">
+                                <span class="bundle-plus">+</span> AI Scale Pack <small>(IT Consulting + AI Automation)</small>
+                            </button>
+                            <button type="button" class="bundle-chip" data-bundle="remote-hq">
+                                <span class="bundle-plus">+</span> Remote HQ Pallet <small>(Network + VoIP + Starlink)</small>
+                            </button>
+                            <button type="button" class="bundle-chip" data-bundle="launch-secure">
+                                <span class="bundle-plus">+</span> Secure Launch Pack <small>(Web Dev + Security)</small>
+                            </button>
+                        </div>
                     </div>
-                    <div class="process-cta">
-                        <p class="process-cta-text">Ready to see where AI and cloud architecture can help your business?</p>
-                        <a href="#contact" class="btn btn-outline btn-lg">Get in Touch
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M5 12h14"></path>
-                                <path d="m12 5 7 7-7 7"></path>
-                            </svg>
-                        </a>
+
+                    <!-- STOCKED INDUSTRIAL STEEL SHELVING AISLES (Rendered by script.js) -->
+                    <div class="warehouse-aisles-grid" id="showroom-grid" aria-live="polite">
+                        <!-- Rendered as 8 individual hardware-warehouse aisle bays with numbered orange/black end-cap signs + stocked product shelves -->
+                    </div>
+                    <noscript>
+                        <div class="noscript-notice">
+                            Enable JavaScript to browse the interactive warehouse shelves and shopping cart. You can also email <a href="mailto:payton@1337ops.tech">payton@1337ops.tech</a> directly for IT Consulting, AI Agents &amp; Automation, Network/VoIP/Web Design, CyberSecurity, Starlink Setup, and Project Management.
+                        </div>
+                    </noscript>
+
+                    <!-- Hesitant Shopper Nudge Banner -->
+                    <div class="showroom-concierge-bar reveal">
+                        <div class="concierge-copy">
+                            <span class="concierge-tag">NOT READY TO CHECK OUT YET?</span>
+                            <h3>Read verified customer reviews before heading to the register.</h3>
+                            <p>Want validation on how 1337Ops executes in production? Keep scrolling to hear from CTOs, VPs of Engineering, and founders who worked with us.</p>
+                        </div>
+                        <div class="concierge-actions">
+                            <a href="#reviews" class="btn btn-outline">Read Testimonials ↓</a>
+                            <a href="#checkout" class="btn btn-primary">Head to Checkout Lane</a>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- SERVICES SECTION -->
-            <section id="services" class="services" aria-labelledby="services-title">
+            <!-- ================================================= -->
+            <!-- ZONE 03: VALIDATION LOUNGE (REVIEWS, PROCESS, BIO)-->
+            <!-- ================================================= -->
+            <section id="reviews" class="validation-lounge" aria-labelledby="validation-title" data-zone="reviews">
                 <div class="container">
-                    <div class="section-header">
-                        <span class="section-badge">Services</span>
-                        <h2 id="services-title" class="section-title">What We Do</h2>
-                        <p class="section-subtitle">End-to-end technology solutions — from strategy to execution. We partner with you at every stage to deliver measurable outcomes.</p>
+                    <div class="section-header centered">
+                        <span class="section-badge">MEMBER PROOF · VERIFIED CLIENT REVIEWS</span>
+                        <h2 id="validation-title" class="section-title">Hesitant? See What Teams Say After Checkout.</h2>
+                        <p class="section-subtitle">
+                            Trusted by technical founders, CTOs, and engineering leaders who value systems that ship in production over buzzwords and slide decks.
+                        </p>
                     </div>
-                    <div class="services-grid">
-                        <!-- Service 1: IT Consultation -->
-                        <article class="service-card reveal">
-                            <div class="service-icon-wrapper">
-                                <svg class="service-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="9" cy="7" r="4"></circle>
-                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                </svg>
-                            </div>
-                            <h3 class="service-title">IT Consultation</h3>
-                            <p class="service-description">Strategic technology advisory aligned with your business goals. We assess your current landscape, identify gaps, and architect a roadmap that reduces risk and maximizes ROI.</p>
-                            <ul class="service-features">
-                                <li>Technology strategy & roadmap</li>
-                                <li>Vendor evaluation & selection</li>
-                                <li>Digital transformation planning</li>
-                                <li>IT governance & compliance</li>
-                            </ul>
-                        </article>
 
-                        <!-- Service 2: AI Agents & Automation -->
-                        <article class="service-card reveal">
-                            <div class="service-icon-wrapper">
-                                <svg class="service-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                                    <path d="M8 21h8"></path>
-                                    <path d="M12 17v4"></path>
-                                    <path d="M9 7h6"></path>
-                                    <path d="M9 11h6"></path>
-                                    <circle cx="12" cy="10" r="1"></circle>
-                                </svg>
-                            </div>
-                            <h3 class="service-title">AI Agents &amp; Automation</h3>
-                            <p class="service-description">Custom AI workflows that execute complex tasks autonomously. From document processing to customer support agents, we build production-ready systems using LLMs, RAG, and orchestration frameworks.</p>
-                            <ul class="service-features">
-                                <li>Custom AI agent development (n8n, LangChain, LangGraph)</li>
-                                <li>RAG pipelines & knowledge bases</li>
-                                <li>Workflow automation & orchestration</li>
-                                <li>Model evaluation & prompt engineering</li>
-                            </ul>
-                        </article>
-
-                        <!-- Service 3: Network Design, Implementation, Support -->
-                        <article class="service-card reveal">
-                            <div class="service-icon-wrapper">
-                                <svg class="service-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="2"></circle>
-                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                                    <path d="M2 12h2"></path>
-                                    <path d="M20 12h2"></path>
-                                    <path d="M6.34 6.34l1.41 1.41"></path>
-                                    <path d="M16.26 16.26l1.41 1.41"></path>
-                                    <path d="M6.34 17.66l1.41-1.41"></path>
-                                    <path d="M16.26 7.74l1.41-1.41"></path>
-                                </svg>
-                            </div>
-                            <h3 class="service-title">Network Design, Implementation &amp; Support</h3>
-                            <p class="service-description">Resilient, secure network infrastructure — on-prem, cloud, and hybrid. We design, deploy, and maintain networks that scale with your business and withstand real-world demands.</p>
-                            <ul class="service-features">
-                                <li>LAN/WAN architecture & segmentation</li>
-                                <li>SD-WAN & VPN deployment</li>
-                                <li>Wireless site surveys & Wi-Fi 6/7</li>
-                                <li>24/7 monitoring & incident response</li>
-                            </ul>
-                        </article>
-
-                        <!-- Service 4: VoIP Design, Implementation, Support -->
-                        <article class="service-card reveal">
-                            <div class="service-icon-wrapper">
-                                <svg class="service-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="service-title">VoIP Design, Implementation &amp; Support</h3>
-                            <p class="service-description">Enterprise-grade voice solutions that just work. We modernize your communications with cloud PBX, SIP trunking, and unified messaging — fully integrated with your existing stack.</p>
-                            <ul class="service-features">
-                                <li>Cloud PBX & hosted VoIP (3CX, FreePBX, Teams)</li>
-                                <li>SIP trunking & carrier management</li>
-                                <li>Call center & contact center solutions</li>
-                                <li>Auto-attendants, IVR, call recording</li>
-                            </ul>
-                        </article>
-
-                        <!-- Service 5: Website Design, Implementation, Support -->
-                        <article class="service-card reveal">
-                            <div class="service-icon-wrapper">
-                                <svg class="service-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                                    <path d="M8 21h8"></path>
-                                    <path d="M12 17v4"></path>
-                                    <path d="M2 12h20"></path>
-                                    <path d="M12 2v2"></path>
-                                    <circle cx="8" cy="7" r="1" fill="currentColor"></circle>
-                                    <circle cx="16" cy="7" r="1" fill="currentColor"></circle>
-                                    <path d="M8 13h8" stroke-linecap="round"></path>
-                                </svg>
-                            </div>
-                            <h3 class="service-title">Website Design, Implementation &amp; Support</h3>
-                            <p class="service-description">Modern, performant web experiences that convert. We build accessible, SEO-optimized sites and applications — from marketing pages to complex web apps — with ongoing maintenance included.</p>
-                            <ul class="service-features">
-                                <li>Custom web design & development (React, Next.js, Astro)</li>
-                                <li>Headless CMS & content strategy</li>
-                                <li>E-commerce & membership platforms</li>
-                                <li>Performance optimization & Core Web Vitals</li>
-                            </ul>
-                        </article>
-
-                        <!-- Service 6: CyberSecurity Engagements -->
-                        <article class="service-card reveal">
-                            <div class="service-icon-wrapper">
-                                <svg class="service-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                    <path d="M9 12l2 2 4-4"></path>
-                                </svg>
-                            </div>
-                            <h3 class="service-title">CyberSecurity Engagements</h3>
-                            <p class="service-description">Offensive and defensive security testing by CEH-certified professionals. Red, Blue, and Purple team exercises that validate your defenses and build organizational resilience.</p>
-                            <ul class="service-features">
-                                <li>Red Team: Adversary simulation &amp; penetration testing</li>
-                                <li>Blue Team: Detection engineering &amp; SOC optimization</li>
-                                <li>Purple Team: Collaborative attack/defense exercises</li>
-                                <li>Vulnerability management &amp; compliance audits</li>
-                            </ul>
-                        </article>
-
-                        <!-- Service 7: Starlink Setup & Configuration -->
-                        <article class="service-card reveal">
-                            <div class="service-icon-wrapper">
-                                <svg class="service-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="2"></circle>
-                                    <path d="M12 2v2"></path>
-                                    <path d="M12 20v2"></path>
-                                    <path d="m4.93 4.93 1.41 1.41"></path>
-                                    <path d="m17.66 17.66 1.41 1.41"></path>
-                                    <path d="M2 12h2"></path>
-                                    <path d="M20 12h2"></path>
-                                    <path d="m4.93 19.07 1.41-1.41"></path>
-                                    <path d="m17.66 6.34 1.41-1.41"></path>
-                                    <ellipse cx="12" cy="12" rx="10" ry="6"></ellipse>
-                                    <ellipse cx="12" cy="12" rx="6" ry="10"></ellipse>
-                                </svg>
-                            </div>
-                            <h3 class="service-title">Starlink Setup &amp; Configuration</h3>
-                            <p class="service-description">High-speed, low-latency satellite internet for rural and remote locations. We handle end-to-end deployment — site survey, dish installation, router configuration, and network integration — so you get reliable connectivity where fiber and cable don't reach.</p>
-                            <ul class="service-features">
-                                <li>Site survey &amp; obstruction analysis (Starlink app &amp; professional tools)</li>
-                                <li>Dish mounting: roof, pole, ground, or custom structures</li>
-                                <li>Router &amp; mesh Wi-Fi configuration (Starlink router or BYO)</li>
-                                <li>Failover &amp; load balancing with existing ISPs</li>
-                                <li>Business-grade static IP &amp; VPN integration</li>
-                                <li>Ongoing monitoring, firmware updates &amp; support</li>
-                            </ul>
-                        </article>
-
-                        <!-- Service 8: Project Management -->
-                        <article class="service-card reveal">
-                            <div class="service-icon-wrapper">
-                                <svg class="service-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                                    <path d="M9 14h6"></path>
-                                    <path d="M9 18h4"></path>
-                                    <circle cx="14" cy="14" r="2" fill="currentColor"></circle>
-                                    <circle cx="14" cy="18" r="2" fill="currentColor"></circle>
-                                </svg>
-                            </div>
-                            <h3 class="service-title">Project Management</h3>
-                            <p class="service-description">Structured delivery for complex IT initiatives. We apply proven methodologies — Agile, Waterfall, and hybrid — to keep projects on time, on budget, and aligned with business outcomes from kickoff to closeout.</p>
-                            <ul class="service-features">
-                                <li>Project planning, scoping &amp; work-breakdown structures</li>
-                                <li>Agile/Scrum ceremonies &amp; Kanban flow optimization</li>
-                                <li>Risk registers, RAID logs &amp; change control</li>
-                                <li>Resource allocation &amp; capacity planning</li>
-                                <li>Stakeholder reporting &amp; executive dashboards</li>
-                                <li>Vendor coordination &amp; contract governance</li>
-                            </ul>
-                        </article>
-
-                        <!-- Service 9: Graphic Design -->
-                        <article class="service-card reveal">
-                            <div class="service-icon-wrapper">
-                                <svg class="service-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <path d="M12 2v4"></path>
-                                    <path d="M12 18v4"></path>
-                                    <path d="M4.93 4.93l2.83 2.83"></path>
-                                    <path d="M16.24 16.24l2.83 2.83"></path>
-                                    <path d="M2 12h4"></path>
-                                    <path d="M18 12h4"></path>
-                                    <path d="M4.93 19.07l2.83-2.83"></path>
-                                    <path d="M16.24 7.76l2.83-2.83"></path>
-                                    <circle cx="12" cy="12" r="4"></circle>
-                                    <path d="M12 8v4"></path>
-                                    <path d="M10 10h4"></path>
-                                </svg>
-                            </div>
-                            <h3 class="service-title">Graphic Design</h3>
-                            <p class="service-description">Visual identity that communicates your brand with clarity and impact. From logos and brand systems to marketing collateral and digital assets, we design cohesive visual languages that scale across every touchpoint.</p>
-                            <ul class="service-features">
-                                <li>Logo design, wordmarks &amp; brand marks</li>
-                                <li>Brand guidelines: color, typography, imagery, voice</li>
-                                <li>Marketing collateral: brochures, decks, signage, swag</li>
-                                <li>Digital assets: social templates, web graphics, ads</li>
-                                <li>UI/UX design systems &amp; component libraries</li>
-                                <li>Illustration, iconography &amp; motion graphics</li>
-                            </ul>
-                        </article>
-                    </div>
-                </div>
-            </section>
-            <section id="testimonials" class="testimonials" aria-labelledby="testimonials-title">
-                <div class="container">
-                    <div class="section-header">
-                        <span class="section-badge">Testimonials</span>
-                        <h2 id="testimonials-title" class="section-title">What Our Clients Say</h2>
-                        <p class="section-subtitle">Trusted by technical founders, CTOs, and executives who value results over hype.</p>
-                    </div>
+                    <!-- Verified Testimonials Grid -->
                     <div class="testimonials-grid">
-                        <article class="testimonial-card">
-                            <svg class="quote-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
-                                <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
-                            </svg>
-                            <blockquote class="testimonial-quote">"1337Ops brought clarity to our chaotic infrastructure, turning fragile manual processes into resilient AI-driven systems that actually provide measurable value."</blockquote>
+                        <article class="testimonial-card reveal">
+                            <div class="review-header">
+                                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                                <span class="review-verified">VERIFIED · AI &amp; CLOUD</span>
+                            </div>
+                            <blockquote class="testimonial-quote">
+                                "1337Ops brought clarity to our chaotic infrastructure, turning fragile manual processes into resilient AI-driven systems that actually provide measurable value."
+                            </blockquote>
                             <div class="testimonial-author">
-                                <p class="author-name">Sarah Chen</p>
-                                <p class="author-title">CTO, FinTech Scale-up (Series B)</p>
-                                <p class="author-credential">Former AWS Principal Engineer</p>
+                                <div class="author-avatar" aria-hidden="true">SC</div>
+                                <div>
+                                    <p class="author-name">Sarah Chen</p>
+                                    <p class="author-title">CTO, FinTech Scale-up (Series B)</p>
+                                    <p class="author-credential">Former AWS Principal Engineer</p>
+                                </div>
                             </div>
                         </article>
-                        <article class="testimonial-card">
-                            <svg class="quote-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
-                                <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
-                            </svg>
-                            <blockquote class="testimonial-quote">"Working with 1337Ops has been exceptional. From day one, the engagement was managed with a high level of professionalism and technical depth. What impressed me most was their consistent focus on creating real business value — every architectural decision was clearly aimed at building a solution that works in production, not just in demos."</blockquote>
-                            <div class="testimonial-author">
-                                <p class="author-name">Marcus Rodriguez</p>
-                                <p class="author-title">VP Engineering, HealthTech Platform</p>
-                                <p class="author-credential">HIPAA / SOC 2 Compliance Lead</p>
-                            </div>
-                        </article>
-                        <article class="testimonial-card">
-                            <svg class="quote-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
-                                <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
-                            </svg>
-                            <blockquote class="testimonial-quote">"1337Ops builds more than workflows — they build trust. Their unique blend of security expertise (CEH), cloud architecture (AWS SAA), and agile delivery (CSM) means you get solutions that are secure, scalable, and actually delivered on time."</blockquote>
-                            <div class="testimonial-author">
-                                <p class="author-name">Jennifer Park</p>
-                                <p class="author-title">Founder & CEO, Logistics AI Startup</p>
-                                <p class="author-credential">Y Combinator W24</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
 
-            <!-- ABOUT / FOUNDER SECTION -->
-            <section id="about" class="about" aria-labelledby="about-title">
-                <div class="container">
-                    <div class="section-header">
-                        <span class="section-badge">About</span>
-                        <h2 id="about-title" class="section-title">Meet the Founder</h2>
+                        <article class="testimonial-card reveal">
+                            <div class="review-header">
+                                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                                <span class="review-verified">VERIFIED · SECURITY &amp; OPS</span>
+                            </div>
+                            <blockquote class="testimonial-quote">
+                                "Working with 1337Ops has been exceptional. From day one, the engagement was managed with a high level of professionalism and technical depth. Every architectural decision was clearly aimed at building a solution that works in production, not just in demos."
+                            </blockquote>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" aria-hidden="true">MR</div>
+                                <div>
+                                    <p class="author-name">Marcus Rodriguez</p>
+                                    <p class="author-title">VP Engineering, HealthTech Platform</p>
+                                    <p class="author-credential">HIPAA / SOC 2 Compliance Lead</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card reveal">
+                            <div class="review-header">
+                                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                                <span class="review-verified">VERIFIED · FULL-STACK</span>
+                            </div>
+                            <blockquote class="testimonial-quote">
+                                "1337Ops builds more than workflows — they build trust. Their unique blend of security expertise (CEH), cloud architecture (AWS SAA), and agile delivery (CSM) means you get solutions that are secure, scalable, and actually delivered on time."
+                            </blockquote>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" aria-hidden="true">JP</div>
+                                <div>
+                                    <p class="author-name">Jennifer Park</p>
+                                    <p class="author-title">Founder &amp; CEO, Logistics AI Startup</p>
+                                    <p class="author-credential">Y Combinator W24</p>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                    <div class="about-grid">
-                        <div class="about-image-wrapper">
+
+                    <!-- How Fulfillment Works -->
+                    <div class="fulfillment-strip reveal" aria-labelledby="process-title">
+                        <div class="fulfillment-header">
+                            <span class="section-badge">HOW YOUR ORDER SHIPS</span>
+                            <h3 id="process-title" class="fulfillment-title">Zero-Guesswork Fulfillment Process</h3>
+                        </div>
+                        <div class="process-grid">
+                            <article class="process-card">
+                                <div class="process-top">
+                                    <span class="step-badge">STEP 01</span>
+                                    <span class="process-tag">DIAGNOSTIC</span>
+                                </div>
+                                <h4 class="process-title">Discover &amp; Diagnose</h4>
+                                <p class="process-tagline">Understand first, build second.</p>
+                                <ul class="process-list">
+                                    <li>Map your business workflows, constraints, and existing tech stack</li>
+                                    <li>Identify real bottlenecks — and what shouldn't be over-engineered</li>
+                                    <li>Security &amp; compliance gap review with CEH-certified oversight</li>
+                                </ul>
+                            </article>
+
+                            <article class="process-card">
+                                <div class="process-top">
+                                    <span class="step-badge">STEP 02</span>
+                                    <span class="process-tag">WORKSHOP</span>
+                                </div>
+                                <h4 class="process-title">Design, Build &amp; Validate</h4>
+                                <p class="process-tagline">Custom-engineered, tested on real data.</p>
+                                <ul class="process-list">
+                                    <li>Architect custom AI workflows, networks, web apps, or VoIP systems</li>
+                                    <li>Infrastructure-as-Code (Terraform) &amp; clean documentation in plain language</li>
+                                    <li>Staging validation &amp; load/security verification before production launch</li>
+                                </ul>
+                            </article>
+
+                            <article class="process-card">
+                                <div class="process-top">
+                                    <span class="step-badge">STEP 03</span>
+                                    <span class="process-tag">WARRANTY</span>
+                                </div>
+                                <h4 class="process-title">Launch, Monitor &amp; Optimize</h4>
+                                <p class="process-tagline">Ongoing support, not a drop-and-run handoff.</p>
+                                <ul class="process-list">
+                                    <li>Production launch with clear KPIs, safeguards, and rollback plans</li>
+                                    <li>SLA-backed monitoring, responsive support, and team enablement</li>
+                                    <li>Quarterly architecture reviews and security posture assessments</li>
+                                </ul>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Meet the Founder / Head Architect -->
+                    <div id="founder" class="founder-showcase reveal" aria-labelledby="founder-title">
+                        <div class="founder-media">
                             <picture>
                                 <source srcset="pay.webp" type="image/webp">
-                                <img src="pay.png" alt="Payton Forristal-Garcia, Founder of 1337Ops" class="about-image" loading="lazy" width="968" height="1525">
+                                <img src="pay.png" alt="Payton Forristal-Garcia, Founder and Principal Architect of 1337Ops" class="founder-photo" loading="lazy" width="968" height="1525">
                             </picture>
+                            <div class="founder-badge-overlay">
+                                <span>PRINCIPAL ARCHITECT</span>
+                                <strong>15+ Years Enterprise Delivery</strong>
+                            </div>
                         </div>
-                        <div class="about-content">
-                            <h3 class="about-name">Payton Forristal-Garcia</h3>
-                            <div class="about-bio">
-                                <p>Payton Forristal-Garcia is a seasoned technology leader with 15+ years of experience delivering secure, scalable solutions across financial services, telecommunications, and enterprise SaaS. As a Certified Ethical Hacker (CEH), AWS Solutions Architect Associate (SAA), and Certified Scrum Master (CSM), Payton brings a rare combination of deep technical expertise and organizational leadership.</p>
-                                <p>After leading agile transformations and DevOps initiatives at Fortune 500 companies including Prudential Financial, Freddie Mac, SWIFT, M&T Bank, and SP Plus, Payton founded 1337Ops to help organizations harness AI automation and cloud architecture without the typical complexity and risk.</p>
-                                <p>Today, 1337Ops partners with growth-stage companies to design and deploy AI agent workflows, resilient cloud infrastructure, and security-hardened systems — all delivered with the rigor of enterprise engineering and the speed of a startup.</p>
+                        <div class="founder-details">
+                            <span class="section-badge">MEET THE ARCHITECT</span>
+                            <h3 id="founder-title" class="founder-name">Payton Forristal-Garcia</h3>
+                            <p class="founder-role">Founder, 1337Ops · Fortune 500 Pedigree</p>
+                            <div class="founder-bio">
+                                <p>Payton Forristal-Garcia brings 15+ years of hands-on leadership delivering secure, resilient systems across financial services, telecommunications, and enterprise SaaS — including initiatives at <strong>Prudential Financial, Freddie Mac, SWIFT, M&amp;T Bank, and SP Plus</strong>.</p>
+                                <p>1337Ops was built to eliminate the friction of enterprise IT: whether you need autonomous AI agents, a bullet-proof corporate network, Starlink failover for a remote HQ, or Red/Blue/Purple security testing, you work directly with a certified architect from discovery through launch.</p>
                             </div>
                             <div class="about-credentials">
                                 <span class="cred-badge">AWS Solutions Architect Associate</span>
@@ -490,110 +442,371 @@
                                 <span class="cred-badge">Professional Scrum Master I</span>
                                 <span class="cred-badge">Claude Certified Architect</span>
                             </div>
-                            <a href="https://www.linkedin.com/in/paytonfg/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-                                View Technical Profile
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 12h14"></path>
-                                    <path d="m12 5 7 7-7 7"></path>
-                                </svg>
-                            </a>
+                            <div class="founder-actions">
+                                <a href="https://www.linkedin.com/in/paytonfg/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                    View LinkedIn Profile
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17 17 7"></path>
+                                        <path d="M7 7h10v10"></path>
+                                    </svg>
+                                </a>
+                                <a href="#services" class="btn btn-ghost">Back to Warehouse Aisles</a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- CONTACT / FINAL CTA SECTION -->
-            <section id="contact" class="contact" aria-labelledby="contact-title">
+            <!-- ================================================= -->
+            <!-- ZONE 04: CHECKOUT LANE / LET'S GET IN TOUCH       -->
+            <!-- ================================================= -->
+            <section id="checkout" class="checkout-counter" aria-labelledby="contact-title" data-zone="checkout">
                 <div class="container">
-                    <div class="contact-content">
-                        <div class="contact-info">
-                            <span class="section-badge">Engagement</span>
-                            <h2 id="contact-title" class="section-title">Ready to Scale Without the Headcount?</h2>
-                            <p class="contact-text">Whether you need Starlink setup, AI automation, cloud architecture, security hardening, or agile transformation — let's discuss your goals and map a path forward.</p>
-                            <div class="contact-details">
-                                <a href="mailto:payton@1337ops.tech" class="contact-item">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                                    </svg>
-                                    <span>payton@1337ops.tech</span>
-                                </a>
-                                <a href="https://linkedin.com/in/paytonfg" target="_blank" rel="noopener noreferrer" class="contact-item">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                        <rect width="4" height="12" x="2" y="9"></rect>
-                                        <circle cx="4" cy="4" r="2"></circle>
-                                    </svg>
-                                    <span>LinkedIn</span>
-                                </a>
+                    <div class="section-header centered">
+                        <span class="section-badge">CHECKOUT LANE 01 · LET'S GET IN TOUCH</span>
+                        <h2 id="contact-title" class="section-title">Ready to Check Out — or Just Say Hello?</h2>
+                        <p class="section-subtitle">
+                            Everything you grabbed off the shelves is lined up on your manifest below. Submit your inquiry for a custom proposal — no upfront billing, zero obligation.
+                        </p>
+                    </div>
+
+                    <div class="checkout-grid">
+                        <!-- Left Column: Authentic Costco-Style 1337Ops Thermal Paper Receipt -->
+                        <aside class="receipt-panel thermal-receipt" aria-label="Your 1337Ops shopping cart receipt">
+                            <!-- Thermal Paper Header with 1337Ops Crest & Monochrome Marquee Logo -->
+                            <div class="thermal-header">
+                                <img src="logo-header.png" alt="" class="thermal-crest" aria-hidden="true">
+                                <div class="thermal-wordmark" aria-label="1337Ops Tech Warehouse">
+                                    <span class="thermal-main">1337Ops</span>
+                                    <span class="thermal-sub-row">
+                                        <span class="thermal-bars" aria-hidden="true">
+                                            <span></span><span></span><span></span>
+                                        </span>
+                                        <span class="thermal-sub">TECH WAREHOUSE</span>
+                                    </span>
+                                </div>
+                                <div class="thermal-store-info">
+                                    <div>Warehouse #1337</div>
+                                    <div>1337ops.tech · Digital HQ</div>
+                                    <div>(505) 433-7176</div>
+                                </div>
+                            </div>
+
+                            <div class="thermal-dashed" aria-hidden="true"></div>
+
+                            <div class="thermal-member-row">
+                                <span>1337 Member: VIP-SHOPPER</span>
+                                <span id="checkout-item-count">0 ITEMS</span>
+                            </div>
+
+                            <!-- Itemized Thermal Line Items (Populated by script.js) -->
+                            <div class="thermal-items" id="checkout-cart-list">
+                                <!-- Populated dynamically by script.js -->
+                            </div>
+
+                            <div class="thermal-dashed" aria-hidden="true"></div>
+
+                            <!-- Subtotal / Upfront Due / Bold Total -->
+                            <div class="thermal-totals" id="thermal-totals">
+                                <div class="thermal-total-row">
+                                    <span>SUBTOTAL</span>
+                                    <span id="receipt-subtotal">$0.00</span>
+                                </div>
+                                <div class="thermal-total-row">
+                                    <span>UPFRONT DUE (0%)</span>
+                                    <span>$0.00</span>
+                                </div>
+                                <div class="thermal-solid-rule" aria-hidden="true"></div>
+                                <div class="thermal-total-row thermal-grand-total">
+                                    <span>EST. TOTAL</span>
+                                    <span id="receipt-grand-total">CUSTOM QUOTE</span>
+                                </div>
+                            </div>
+
+                            <div class="thermal-dashed" aria-hidden="true"></div>
+
+                            <div class="thermal-meta-lines">
+                                <div>Proposal Type: Custom Tailored Scope</div>
+                                <div>Response SLA: Within 1 Business Day</div>
+                                <div>Direct Line: (505) 433-7176</div>
+                            </div>
+
+                            <!-- Authentic Thermal Receipt Barcode -->
+                            <div class="thermal-barcode" aria-hidden="true">
+                                <div class="barcode-bars"></div>
+                                <span>* 1337OPS TECH WAREHOUSE *</span>
+                            </div>
+
+                            <!-- Quick-Add at Register & Direct Contact -->
+                            <div class="receipt-quick-add" id="checkout-quick-add">
+                                <span class="quick-add-label">FORGOT SOMETHING? ADD AT THE REGISTER:</span>
+                                <div class="quick-add-chips" id="checkout-quick-chips">
+                                    <!-- Populated dynamically by script.js -->
+                                </div>
+                            </div>
+
+                            <div class="direct-contact-card">
+                                <span class="direct-label">PREFER DIRECT CONTACT?</span>
+                                <div class="contact-details">
+                                    <a href="tel:+15054337176" class="contact-item">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                        </svg>
+                                        <span>(505) 433-7176</span>
+                                    </a>
+                                    <a href="mailto:payton@1337ops.tech" class="contact-item">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                        </svg>
+                                        <span>payton@1337ops.tech</span>
+                                    </a>
+                                    <a href="https://linkedin.com/in/paytonfg" target="_blank" rel="noopener noreferrer" class="contact-item">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                            <rect width="4" height="12" x="2" y="9"></rect>
+                                            <circle cx="4" cy="4" r="2"></circle>
+                                        </svg>
+                                        <span>linkedin.com/in/paytonfg</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Right Column: Checkout / Consultation Request Form -->
+                        <div class="checkout-form-panel">
+                            <form id="contact-form" class="contact-form" novalidate>
+                                <div class="form-panel-header">
+                                    <h3>Complete Your Order Inquiry</h3>
+                                    <p>All items from your shopping cart are automatically attached to your proposal brief.</p>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="name" class="form-label">Full Name <span class="required-indicator" aria-hidden="true">*</span></label>
+                                        <input type="text" id="name" name="name" class="form-input" placeholder="Alex Morgan" required autocomplete="name" aria-required="true" aria-describedby="name-error">
+                                        <div id="name-error" class="form-error" role="alert" aria-live="polite"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Work Email <span class="required-indicator" aria-hidden="true">*</span></label>
+                                        <input type="email" id="email" name="email" class="form-input" placeholder="alex@company.com" required autocomplete="email" aria-required="true" aria-describedby="email-error">
+                                        <div id="email-error" class="form-error" role="alert" aria-live="polite"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="company" class="form-label">Company / Organization</label>
+                                        <input type="text" id="company" name="company" class="form-input" placeholder="Acme Corp" autocomplete="organization">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="timeline" class="form-label">Target Timeline</label>
+                                        <select id="timeline" name="timeline" class="form-input">
+                                            <option value="Within 30 days">Within 30 days</option>
+                                            <option value="ASAP / Urgent">ASAP / Urgent</option>
+                                            <option value="This quarter (1-3 months)">This quarter (1–3 months)</option>
+                                            <option value="Exploring options">Just exploring options</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Project Goals &amp; Context <span style="font-weight:400; color:var(--foreground-subtle);">(Optional)</span></label>
+                                    <textarea id="message" name="message" class="form-input form-textarea" rows="5" placeholder="Tell us about your current setup, pain points, site requirements, or what success looks like..." aria-describedby="message-error"></textarea>
+                                    <div id="message-error" class="form-error" role="alert" aria-live="polite"></div>
+                                </div>
+
+                                <div class="form-actions-stack">
+                                    <button type="submit" class="btn btn-primary btn-lg btn-full">
+                                        <span class="btn-text">Submit Cart &amp; Get in Touch</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M5 12h14"></path>
+                                            <path d="m12 5 7 7-7 7"></path>
+                                        </svg>
+                                    </button>
+                                    <p class="form-note">Generates an itemized warehouse receipt &amp; opens a pre-drafted email to <strong>payton@1337ops.tech</strong> (with one-click copy fallback).</p>
+                                </div>
+                            </form>
+
+                            <!-- Confirmation Receipt State (Shown on Submit) -->
+                            <div id="order-confirmation" class="order-confirmation" hidden aria-live="polite">
+                                <div class="confirmation-badge">✓ WAREHOUSE RECEIPT READY</div>
+                                <h3 class="confirmation-title">Order Reference <span id="receipt-ref-id" class="mono-id">1337-0000</span></h3>
+                                <p class="confirmation-subtitle">Your itemized service brief has been drafted. Use your email client below or copy the full receipt to send it directly.</p>
+                                <pre id="receipt-preview-text" class="receipt-preview-box"></pre>
+                                <div class="confirmation-actions">
+                                    <a href="#" id="open-mailto-btn" class="btn btn-primary">
+                                        Open Email to payton@1337ops.tech
+                                    </a>
+                                    <button type="button" id="copy-brief-btn" class="btn btn-outline">
+                                        Copy Receipt Brief
+                                    </button>
+                                    <button type="button" id="new-inquiry-btn" class="btn btn-ghost">
+                                        Edit Inquiry
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                        <form id="contact-form" class="contact-form" novalidate>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="name" class="form-label">Full Name <span class="required-indicator" aria-hidden="true">*</span></label>
-                                    <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required autocomplete="name" aria-required="true" aria-describedby="name-error">
-                                    <div id="name-error" class="form-error" role="alert" aria-live="polite"></div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="email" class="form-label">Email <span class="required-indicator" aria-hidden="true">*</span></label>
-                                    <input type="email" id="email" name="email" class="form-input" placeholder="you@company.com" required autocomplete="email" aria-required="true" aria-describedby="email-error">
-                                    <div id="email-error" class="form-error" role="alert" aria-live="polite"></div>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="company" class="form-label">Company</label>
-                                <input type="text" id="company" name="company" class="form-input" placeholder="Company name" autocomplete="organization">
-                            </div>
-                            <div class="form-group">
-                                <label for="service" class="form-label">Service Interest <span class="required-indicator" aria-hidden="true">*</span></label>
-                                <select id="service" name="service" class="form-input" required aria-required="true" aria-describedby="service-error">
-                                    <option value="">Select a focus area...</option>
-                                    <option value="starlink-setup">Starlink Internet Setup</option>
-                                    <option value="ai-automation">AI Automation & Agent Development</option>
-                                    <option value="cloud-architecture">Cloud Architecture (AWS/GCP)</option>
-                                    <option value="security">Security Assessment / Penetration Testing</option>
-                                    <option value="devops">DevOps & Platform Engineering</option>
-                                    <option value="agile">Agile Transformation & Coaching</option>
-                                    <option value="consulting">Strategic Technology Consulting</option>
-                                </select>
-                                <div id="service-error" class="form-error" role="alert" aria-live="polite"></div>
-                            </div>
-                            <div class="form-group">
-                                <label for="message" class="form-label">Project Details <span class="required-indicator" aria-hidden="true">*</span></label>
-                                <textarea id="message" name="message" class="form-input form-textarea" rows="5" placeholder="Describe your challenge, goals, timeline, or the solution you have in mind..." required aria-required="true" aria-describedby="message-error"></textarea>
-                                <div id="message-error" class="form-error" role="alert" aria-live="polite"></div>
-                            </div>
-                            <div class="form-group" aria-live="polite" id="form-status"></div>
-                            <button type="submit" class="btn btn-primary btn-lg btn-full">
-                                <span class="btn-text">Get in Touch</span>
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 12h14"></path>
-                                    <path d="m12 5 7 7-7 7"></path>
-                                </svg>
-                            </button>
-                            <p class="form-note">Opens your email client with a pre-drafted inquiry to payton@1337ops.tech</p>
-                        </form>
                     </div>
                 </div>
             </section>
         </main>
 
+        <!-- ===================================================== -->
+        <!-- SITE FOOTER                                           -->
+        <!-- ===================================================== -->
         <footer class="site-footer" role="contentinfo">
             <div class="container footer-inner">
                 <div class="footer-brand">
-                    <img src="logo-medium.png" alt="" class="footer-logo" aria-hidden="true">
+                    <img src="logo-medium.png?v=2" alt="" class="footer-logo" aria-hidden="true">
                     <span>1337Ops</span>
                 </div>
-                <p class="copyright" style="margin-bottom: var(--space-2);">© 2026 1337Ops. All rights reserved.</p>
-                <div style="text-align: center; font-size: var(--text-sm);">
-                    <a href="privacy.html" style="color: var(--foreground-muted); margin-right: var(--space-4); text-decoration: none;">Privacy Policy</a>
-                    <a href="terms.html" style="color: var(--foreground-muted); text-decoration: none;">Terms of Service</a>
+                <p class="footer-tagline">AI Automation - Starlink - IT Consulting - Network - VoIP - WEB DEV - Security - Project Management</p>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#checkout">Checkout Lane</a>
+                    <a href="tel:+15054337176">Call (505) 433-7176</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
                 </div>
+                <p class="copyright">© 2026 1337Ops. All rights reserved.</p>
             </div>
         </footer>
     </div>
 
-    <script src="script.js"></script>
+    <!-- ========================================================= -->
+    <!-- SLIDE-OVER SHOPPING CART DRAWER                           -->
+    <!-- ========================================================= -->
+    <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+        <div class="drawer-header">
+            <div>
+                <span class="drawer-kicker">1337OPS TECH WAREHOUSE</span>
+                <h2 id="cart-drawer-title" class="drawer-title">Your Shopping Cart</h2>
+            </div>
+            <button type="button" class="icon-close-btn" id="close-cart-btn" aria-label="Close shopping cart">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="drawer-body" id="drawer-cart-items">
+            <!-- Rendered by script.js -->
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-summary-row">
+                <span>Items in Cart</span>
+                <strong id="drawer-item-total">0</strong>
+            </div>
+            <p class="drawer-reassurance">No payment required online — review scope and quote with Payton at Checkout.</p>
+            <div class="drawer-cta-group">
+                <button type="button" class="btn btn-primary btn-lg btn-full" id="drawer-checkout-btn">
+                    Proceed to Checkout Lane
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm btn-full" id="clear-cart-btn">
+                    Empty Cart
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE PRODUCT BOX SPEC SHEET MODAL                  -->
+    <!-- ========================================================= -->
+    <div class="modal-backdrop" id="spec-modal-backdrop" hidden>
+        <div class="spec-modal" id="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-modal-title">
+            <button type="button" class="icon-close-btn modal-close-pos" id="close-spec-modal" aria-label="Close product spec sheet">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+            <div id="spec-modal-content">
+                <!-- Populated dynamically by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FLOATING BOTTOM SHOPPING CART BAR                         -->
+    <!-- ========================================================= -->
+    <div class="floating-cart-bar" id="floating-cart-bar" aria-live="polite" hidden>
+        <div class="floating-cart-info">
+            <span class="floating-cart-dot"></span>
+            <span id="floating-cart-text">1 item in your cart</span>
+        </div>
+        <div class="floating-cart-actions">
+            <button type="button" class="btn btn-ghost-light btn-sm" id="floating-open-cart">View Cart</button>
+            <button type="button" class="btn btn-primary btn-sm" id="floating-go-checkout">Checkout Lane →</button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FLOATING SIDE LIVE CHAT WIDGET                            -->
+    <!-- ========================================================= -->
+    <button type="button" class="live-chat-tab" id="live-chat-tab" aria-label="Open Live Chat" aria-controls="live-chat-panel" aria-expanded="false">
+        <span class="live-chat-pulse" aria-hidden="true"></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="live-chat-tab-label">Live Chat</span>
+    </button>
+
+    <aside class="live-chat-panel" id="live-chat-panel" role="dialog" aria-modal="false" aria-labelledby="live-chat-title" hidden>
+        <div class="live-chat-header">
+            <div class="live-chat-brand">
+                <img src="logo-header.png" alt="" class="live-chat-avatar" aria-hidden="true">
+                <div>
+                    <h2 id="live-chat-title" class="live-chat-title">1337Ops Live Chat</h2>
+                    <span class="live-chat-status"><span class="live-chat-dot"></span> Support Agent Online</span>
+                </div>
+            </div>
+            <button type="button" class="live-chat-close" id="live-chat-close" aria-label="Close Live Chat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="live-chat-messages" id="live-chat-messages" aria-live="polite">
+            <!-- Populated by script.js -->
+        </div>
+
+        <div class="live-chat-quick-bar" id="live-chat-quick-bar" aria-label="Quick questions">
+            <button type="button" class="chat-quick-btn" data-chat-prompt="What services do you recommend for my business?">Recommend services</button>
+            <button type="button" class="chat-quick-btn" data-chat-prompt="How does pricing and checkout work?">Pricing &amp; checkout</button>
+            <button type="button" class="chat-quick-btn" data-chat-prompt="Tell me about AI Agents & Automation">AI Agents</button>
+            <button type="button" class="chat-quick-btn" data-chat-prompt="Tell me about Starlink setup">Starlink setup</button>
+            <button type="button" class="chat-quick-btn" data-chat-prompt="I want to talk directly with Payton">Talk to Payton</button>
+        </div>
+
+        <form class="live-chat-form" id="live-chat-form">
+            <label for="live-chat-input" class="sr-only">Ask a question</label>
+            <input type="text" id="live-chat-input" class="live-chat-input" placeholder="Ask about AI, Starlink, security, pricing..." autocomplete="off">
+            <button type="submit" class="live-chat-send" aria-label="Send message">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    <path d="M22 2 11 13"></path>
+                </svg>
+            </button>
+        </form>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- STORE TOAST NOTIFICATION                                  -->
+    <!-- ========================================================= -->
+    <div class="store-toast" id="store-toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js?v=26"></script></script></script></script></script>
 </body>
 </html>
